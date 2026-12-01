@@ -10,15 +10,50 @@ import * as MapSettings from '../constants/MapSettings';
 import { AuthenticationContext } from '../context/AuthenticationContext';
 import mapMarkerImg from '../images/map-marker.png';
 
+/**
+ * EventsMap displays a map with event markers and navigation controls.
+ *
+ * Input:
+ * - Navigation properties provided by React Navigation.
+ *
+ * Capabilities:
+ * - Displays a Google map.
+ * - Displays event markers based on event coordinates.
+ * - Fits the map view to the event locations.
+ * - Provides a button to create an event.
+ * - Provides a logout button.
+ *
+ * Output:
+ * - A React Native screen containing a map, markers, and buttons.
+ */
 export default function EventsMap(props: StackScreenProps<any>) {
     const { navigation } = props;
     const authenticationContext = useContext(AuthenticationContext);
     const mapViewRef = useRef<MapView>(null);
 
+    /**
+     * Handles navigation to the event creation screen.
+     * Currently, the function has no implementation.
+     * Input: None.
+     * Output: None.
+     */
     const handleNavigateToCreateEvent = () => {};
 
+    /**
+     * Handles navigation to event details.
+     * Currently, the function has no implementation.
+     * Input: None.
+     * Output: None.
+     */
     const handleNavigateToEventDetails = () => {};
 
+    /**
+     * Logs out the user by removing saved authentication data.
+     *
+     * Input: None.
+     * Output: An asynchronous operation that removes stored user information
+     * and access token, updates the authentication context, and navigates to Login.
+     */
     const handleLogout = async () => {
         AsyncStorage.multiRemove(['userInfo', 'accessToken']).then(() => {
             authenticationContext?.setValue(undefined);
@@ -84,7 +119,6 @@ export default function EventsMap(props: StackScreenProps<any>) {
         </View>
     );
 }
-
 const styles = StyleSheet.create({
     container: {
         ...StyleSheet.absoluteFillObject,
@@ -101,7 +135,6 @@ const styles = StyleSheet.create({
         position: 'absolute',
         top: 70,
         right: 24,
-
         elevation: 3,
     },
 
@@ -110,16 +143,13 @@ const styles = StyleSheet.create({
         left: 24,
         right: 24,
         bottom: 40,
-
         backgroundColor: '#FFF',
         borderRadius: 16,
         height: 56,
         paddingLeft: 24,
-
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
-
         elevation: 3,
     },
 
@@ -132,12 +162,19 @@ const styles = StyleSheet.create({
         width: 56,
         height: 56,
         borderRadius: 16,
-
         justifyContent: 'center',
         alignItems: 'center',
     },
 });
 
+/**
+ * Defines the structure of an event displayed on the map.
+ *
+ * id: Unique identifier of the event.
+ * position: Geographic coordinates of the event.
+ * latitude: Latitude coordinate.
+ * longitude: Longitude coordinate.
+ */
 interface event {
     id: string;
     position: {
@@ -146,6 +183,12 @@ interface event {
     };
 }
 
+/**
+ * Sample event data used to display markers on the map.
+ *
+ * Output:
+ * - An array of events containing an ID and geographic coordinates.
+ */
 const events: event[] = [
     {
         id: 'e3c95682-870f-4080-a0d7-ae8e23e2534f',
