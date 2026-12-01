@@ -1,38 +1,154 @@
 # Volunteam App
 
-## Setting up the fake API (json-server)
+## Project Overview
 
-Update the file `src/services/api.ts`.
+Volunteam is a mobile application designed to help users explore and interact with volunteer events. The application provides a map-based interface to display event locations and includes user authentication and navigation between application screens.
 
-Before running your 'json-server', get your computer's IP address and update your baseURL to `http://your_ip_address_here:3333` and then run:
+The application is developed using React Native, Expo, and TypeScript.
 
+## Main Features
+
+- User login and authentication.
+- Map-based interface for viewing volunteer event locations.
+- Navigation between application screens.
+- Event location display using React Native Maps.
+- Image uploading using the ImgBB API.
+- Local data caching to improve data access.
+- User interface components designed for mobile devices.
+
+## Development Environment
+
+The following tools and technologies are used to develop this project:
+
+- Node.js
+- npm
+- React Native
+- Expo
+- TypeScript
+- Visual Studio Code
+- Android Emulator or a compatible mobile device
+- JSON Server with JSON Server Auth
+- ImgBB API
+
+## Getting Started
+
+### 1. Clone the Repository
+
+Clone the project repository and navigate to the project folder.
+
+```bash
+git clone https://github.com/TechSkillsBVC/assignment-task5.git
+cd assignment-task5
 ```
+
+### 2. Install Dependencies
+
+Install the project dependencies using npm.
+
+```bash
+npm install
+```
+
+### 3. Configure the API
+
+The application uses a JSON Server API for authentication and data access.
+
+Open `src/services/api.ts` and update the `baseURL` to match the IP address of your computer.
+
+For example:
+
+```text
+http://your_ip_address_here:3333
+```
+
+To run the local JSON Server, use:
+
+```bash
 npx json-server --watch db.json --port 3333 --host your_ip_address_here -m ./node_modules/json-server-auth
 ```
 
-To access your server online without running json-server locally, you can set your baseURL to:
+Replace `your_ip_address_here` with your computer's IP address.
 
-```
+### Alternative: Online JSON Server
+
+You can use My JSON Server instead of running a local server.
+
+Update the API base URL to:
+
+```text
 https://my-json-server.typicode.com/<your-github-username>/<your-github-repo>
 ```
 
-To use `my-json-server`, make sure your `db.json` is located at the repo root.
+Make sure `db.json` is located in the root of the repository.
 
-## Setting up the image upload API
+## Setting Up Image Uploads
 
-Update the file `src/services/imageApi.ts`.
+The application uses ImgBB to upload images.
 
-You can use any hosting service of your preference. In this case, we will use ImgBB API: https://api.imgbb.com/.
-Sign up for free at https://imgbb.com/signup, get your API key and add it to the .env file in your root folder.
+### 1. Create an ImgBB Account
 
-To run the app in your local environment, you will need to set the IMGBB_API_KEY when starting the app using:
+Create an account on ImgBB and obtain an API key.
 
-```
+### 2. Configure the API Key
+
+Add your API key to the `.env` file in the project root.
+
+The image upload API is configured in:
+
+`src/services/imageApi.ts`
+
+### 3. Start the Application with the API Key
+
+To start Expo with the ImgBB API key, use:
+
+```bash
 IMGBB_API_KEY="insert_your_api_key_here" npx expo start
 ```
 
-When creating your app build or publishing, import your secret values to EAS running:
+Replace `insert_your_api_key_here` with your actual API key.
 
+## Running the Application
+
+After installing the dependencies and configuring the APIs, start the Expo development server:
+
+```bash
+npx expo start
 ```
+
+You can then use the Expo development tools to run the application on an Android emulator or a compatible device.
+
+## Application Structure
+
+The project is organized into the following main folders:
+
+- `src/components` – Reusable user interface components.
+- `src/constants` – Shared configuration values and constants.
+- `src/context` – Application context and shared state.
+- `src/images` – Images and visual assets used by the application.
+- `src/pages` – Application screens.
+- `src/routes` – Navigation and routing configuration.
+- `src/services` – API communication and caching services.
+- `src/types` – TypeScript type definitions.
+- `src/utils` – Utility functions.
+
+## Technologies
+
+- React Native
+- Expo
+- TypeScript
+- React Navigation
+- React Native Maps
+- Axios
+- AsyncStorage
+- JSON Server
+- ImgBB
+
+## Deployment and Build Configuration
+
+For application builds or publishing, configure secret values through EAS as required.
+
+```bash
 eas secret:push
 ```
+
+Ensure that sensitive API keys are not exposed in public repositories.
