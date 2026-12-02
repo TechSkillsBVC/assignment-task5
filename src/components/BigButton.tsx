@@ -12,6 +12,26 @@ interface BigButtonProps {
     onPress: () => void;
 }
 
+/**
+ * Prominent action button with an optional Feather icon and custom background color.
+ *
+ * Capability: Renders a rounded gesture-enabled button with optional icon and text label,
+ * and triggers the provided press handler when tapped. Note: `disabled` currently adjusts
+ * button background opacity, while `RectButton`'s press behavior is bound directly to `onPress`.
+ *
+ * Class/Module Responsibility: Functional UI component (no classes in this file); handles
+ * visual styling and tap interaction for primary calls to action.
+ *
+ * @param {BigButtonProps} props - Component properties for label, color, icon, style, and press handling.
+ * @param {string} props.label - Text displayed inside the button.
+ * @param {string} props.color - Base background color (hex/CSS color string) of the button.
+ * @param {{}} [props.style] - Optional additional style overrides applied to the button container.
+ * @param {keyof typeof Feather.glyphMap} [props.featherIconName] - Optional Feather icon name rendered left of the label.
+ * @param {boolean} [props.disabled] - Optional flag that dims the background color by appending alpha transparency (`'80'`).
+ * @param {() => void} props.onPress - Callback invoked when the button is pressed.
+ * @returns {JSX.Element} Rendered `RectButton` containing an optional `Feather` icon and `Text` label.
+ */
+
 export default function BigButton(props: BigButtonProps) {
     const styles = styling(props);
     const { featherIconName, label, style, onPress } = props;
@@ -23,6 +43,13 @@ export default function BigButton(props: BigButtonProps) {
         </RectButton>
     );
 }
+
+/**
+ * Generates component styles for `BigButton` based on color and disabled state.
+ *
+ * @param {BigButtonProps} params - Object containing `color` and `disabled` properties.
+ * @returns {ReturnType<typeof StyleSheet.create>} React Native stylesheet for `button`, `icon`, and `label`.
+ */
 
 const styling = ({ color, disabled }: BigButtonProps) =>
     StyleSheet.create({

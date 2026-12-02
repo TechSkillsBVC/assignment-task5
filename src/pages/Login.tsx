@@ -15,6 +15,24 @@ import { getFromCache, setInCache } from '../services/caching';
 import { User } from '../types/User';
 import { isTokenExpired, sanitizeEmail, validateEmail } from '../utils';
 
+
+/**
+ * Login screen handling cached session restoration, email/password validation, and user sign-in.
+ *
+ * Capability: Renders a gradient sign-in form with email and password inputs, validates fields
+ * on blur and submit, restores cached user/token state on mount or `authError` change, redirects
+ * to `EventsMap` when authenticated, and shows a loading spinner during API sign-in. Note: The
+ * `useEffect` hook reads `authError` in its body while its dependency array lists `[authError]`,
+ * and `handleAuthentication` contains a leftover literal `123` statement before `navigation.navigate('EventsMap')`.
+ *
+ * Class/Module Responsibility: Functional React Navigation screen component (no classes in this file);
+ * manages form validation state, authentication API calls, cache updates, and navigation to `EventsMap`.
+ *
+ * @param {StackScreenProps<any>} props - React Navigation stack screen props providing `navigation` and route info.
+ * @param {StackScreenProps<any>['navigation']} props.navigation - Navigation object used to move to `'EventsMap'`.
+ * @returns {JSX.Element} Gradient-styled login screen with logo, inputs, action button, and loading overlay.
+ */
+
 export default function Login({ navigation }: StackScreenProps<any>) {
     const authenticationContext = useContext(AuthenticationContext);
     const [email, setEmail] = useState('');
@@ -44,6 +62,16 @@ export default function Login({ navigation }: StackScreenProps<any>) {
         if (accessTokenIsValid && authenticationContext?.value) navigation.navigate('EventsMap');
     }, [accessTokenIsValid]);
 
+    /**
+     * Submits sanitized credentials to the authentication API when form inputs pass validation.
+     *
+     * Capability: Checks `formIsValid()`, toggles `isAuthenticating`, calls `api.authenticateUser`
+     * with `sanitizeEmail(email)` and `password`, caches `userInfo` and `accessToken`, updates
+     * `AuthenticationContext`, navigates to `'EventsMap'`, or sets `authError` on failure.
+     *
+     * @returns {void} No direct return value; updates component state, cache, context, and navigation asynchronously.
+     */
+
     const handleAuthentication = () => {
         if (formIsValid()) {
             setIsAuthenticating(true);
@@ -67,17 +95,42 @@ export default function Login({ navigation }: StackScreenProps<any>) {
         }
     };
 
+    /**
+     * Validates both email and password fields before submitting login credentials.
+     *
+     * Capability: Evaluates `!isEmailInvalid()` and `!isPasswordInvalid()` so both field error
+     * states update when the form is submitted.
+     *
+     * @returns {boolean} `true` if both email and password pass validation, otherwise `false`.
+     */
+    
     const formIsValid = () => {
         const emailIsValid = !isEmailInvalid();
         const passwordIsValid = !isPasswordInvalid();
         return emailIsValid && passwordIsValid;
     };
 
+    /**
+     * Checks whether the current password meets the minimum length requirement and updates error state.
+     *
+     * Capability: Tests `password.length < 6` and updates `passwordIsInvalid` state.
+     *
+     * @returns {boolean} `true` when the password has fewer than 6 characters, otherwise `false`.
+     */
+
     const isPasswordInvalid = (): boolean => {
         const invalidCheck = password.length < 6;
         setPasswordIsInvalid(invalidCheck);
         return invalidCheck ? true : false;
     };
+
+    /**
+     * Checks whether the current email address is valid and updates email error state.
+     *
+     * Capability: Calls `validateEmail(email)` and sets `emailIsInvalid` to its negation.
+     *
+     * @returns {boolean} `true` when the email fails validation, otherwise `false`.
+     */
 
     const isEmailInvalid = (): boolean => {
         const invalidCheck = !validateEmail(email);
