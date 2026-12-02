@@ -10,6 +10,11 @@ import EventsMap from '../pages/EventsMap';
 import { AuthenticationContext, AuthenticationContextObject } from '../context/AuthenticationContext';
 import { User } from '../types/User';
 
+/**
+ * sets up the pages and keeps track of the logged in user
+ *
+ * @returns the app navigation
+ */
 export default function Routes() {
     const [authenticatedUser, setAuthenticatedUser] = useState<User>();
 

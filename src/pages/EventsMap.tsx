@@ -10,15 +10,37 @@ import * as MapSettings from '../constants/MapSettings';
 import { AuthenticationContext } from '../context/AuthenticationContext';
 import mapMarkerImg from '../images/map-marker.png';
 
+/**
+ * shows the map with the event locations
+ *
+ * @param props the map page properties
+ * @param props.navigation used to go to another page
+ * @returns the events map page
+ */
 export default function EventsMap(props: StackScreenProps<any>) {
     const { navigation } = props;
     const authenticationContext = useContext(AuthenticationContext);
     const mapViewRef = useRef<MapView>(null);
 
+    /**
+     * for opening the create event page but not added yet
+     *
+     * @returns {void} nothing
+     */
     const handleNavigateToCreateEvent = () => {};
 
+    /**
+     * for opening the event details but not added yet
+     *
+     * @returns {void} nothing
+     */
     const handleNavigateToEventDetails = () => {};
 
+    /**
+     * removes the saved login information and goes back to the login page
+     *
+     * @returns a promise with no value
+     */
     const handleLogout = async () => {
         AsyncStorage.multiRemove(['userInfo', 'accessToken']).then(() => {
             authenticationContext?.setValue(undefined);

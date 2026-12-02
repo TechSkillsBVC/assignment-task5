@@ -14,6 +14,13 @@ const api = axios.create({
     baseURL: 'http://0.0.0.0:3333',
 });
 
+/**
+ * sends the login information to the server
+ *
+ * @param email the users email
+ * @param password the users password
+ * @returns the response from the server
+ */
 export const authenticateUser = (email: string, password: string): Promise<AxiosResponse> => {
     return api.post(`/login`, { email, password });
 };

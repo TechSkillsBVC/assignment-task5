@@ -12,6 +12,11 @@ import {
 import AppStack from './src/routes/AppStack';
 import { StatusBar } from 'expo-status-bar';
 
+/**
+ * loads the fonts and starts the app
+ *
+ * @returns the app or null if the fonts are not loaded
+ */
 export default function App() {
     const [fontsLoaded] = useFonts({
         Nunito_400Regular,
