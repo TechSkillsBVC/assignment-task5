@@ -10,14 +10,54 @@ import * as MapSettings from '../constants/MapSettings';
 import { AuthenticationContext } from '../context/AuthenticationContext';
 import mapMarkerImg from '../images/map-marker.png';
 
+/**
+ * Map screen displaying event markers, a create-event action button, and a logout button.
+ *
+ * Capability: Renders a full-screen Google `MapView` with custom styling, fits the viewport
+ * to sample event coordinates on layout, displays custom marker icons for each event, provides
+ * placeholder handlers for creating/viewing events, and clears stored auth data on logout.
+ *
+ * Class/Module Responsibility: Functional React Navigation screen component (no classes in this file);
+ * coordinates map camera framing, marker tap targets, and session logout state.
+ *
+ * @param {StackScreenProps<any>} props - React Navigation stack screen props providing `navigation` and route data.
+ * @returns {JSX.Element} Full-screen map view with event markers, bottom action bar, and logout button.
+ */
+
 export default function EventsMap(props: StackScreenProps<any>) {
     const { navigation } = props;
     const authenticationContext = useContext(AuthenticationContext);
     const mapViewRef = useRef<MapView>(null);
 
+    /**
+     * Placeholder handler intended to navigate to the create-event flow when the `+` button is pressed.
+     *
+     * Capability: Currently a no-op stub with no parameters or return value.
+     *
+     * @returns {void} Nothing (`undefined`).
+     */
+
     const handleNavigateToCreateEvent = () => {};
 
+    /**
+     * Placeholder handler intended to open event details when a map marker is tapped.
+     *
+     * Capability: Currently a no-op stub with no parameters or return value.
+     *
+     * @returns {void} Nothing (`undefined`).
+     */
+
     const handleNavigateToEventDetails = () => {};
+
+    /**
+     * Logs out the current user by clearing stored session keys, resetting auth context, and navigating to `Login`.
+     *
+     * Capability: Removes `userInfo` and `accessToken` from `AsyncStorage`, sets `AuthenticationContext`
+     * value to `undefined`, and navigates to the `'Login'` screen. Note: The inner `.then(...)` callback
+     * runs asynchronously after `AsyncStorage.multiRemove` resolves, and errors are not caught here.
+     *
+     * @returns {Promise<void>} Resolves once the logout cleanup and navigation callback complete.
+     */
 
     const handleLogout = async () => {
         AsyncStorage.multiRemove(['userInfo', 'accessToken']).then(() => {
@@ -138,6 +178,14 @@ const styles = StyleSheet.create({
     },
 });
 
+/**
+ * Local shape describing an event item plotted on `EventsMap`.
+ *
+ * @interface event
+ * @property {string} id - Unique identifier for the event marker.
+ * @property {{ latitude: number; longitude: number }} position - Geographic coordinates of the event.
+ */
+
 interface event {
     id: string;
     position: {
@@ -145,6 +193,14 @@ interface event {
         longitude: number;
     };
 }
+
+/**
+ * Sample event coordinates rendered as markers on `EventsMap`.
+ *
+ * Capability: Supplies four fixed coordinate entries used for initial map framing and marker rendering.
+ *
+ * @type {event[]}
+ */
 
 const events: event[] = [
     {
