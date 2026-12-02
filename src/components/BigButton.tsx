@@ -12,6 +12,18 @@ interface BigButtonProps {
     onPress: () => void;
 }
 
+/**
+ * creates a button that can be used on different pages
+ *
+ * @param props the button properties
+ * @param props.label the text on the button
+ * @param props.color the color of the button
+ * @param props.style extra styles for the button
+ * @param props.featherIconName the icon to show
+ * @param props.disabled makes the button color faded
+ * @param props.onPress what happens when the button is pressed
+ * @returns the button
+ */
 export default function BigButton(props: BigButtonProps) {
     const styles = styling(props);
     const { featherIconName, label, style, onPress } = props;
@@ -24,6 +36,12 @@ export default function BigButton(props: BigButtonProps) {
     );
 }
 
+/**
+ * sets how the button looks
+ *
+ * @param props the button properties
+ * @returns the button styles
+ */
 const styling = ({ color, disabled }: BigButtonProps) =>
     StyleSheet.create({
         button: {

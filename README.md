@@ -1,5 +1,19 @@
 # Volunteam App
 
+## project description
+
+an app that helps users find volunteer events on a map
+
+## setup
+
+install node.js and android studio
+
+open the project in vs code and run
+
+```
+npm install
+```
+
 ## Setting up the fake API (json-server)
 
 Update the file `src/services/api.ts`.
@@ -36,3 +50,15 @@ When creating your app build or publishing, import your secret values to EAS run
 ```
 eas secret:push
 ```
+
+## how to run
+
+start the json server and open the android emulator
+
+open another terminal and run
+
+```
+npm start
+```
+
+press a to open the app on android
