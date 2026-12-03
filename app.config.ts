@@ -1,5 +1,14 @@
 import { ExpoConfig, ConfigContext } from 'expo/config';
 
+/**
+ * Dynamic Expo configuration for the Volunteam app.
+ *
+ * Extends the base Expo config with the app metadata, assets, permission messages
+ * and the `IMGBB_API_KEY` environment variable, which is exposed to the app through `extra`.
+ *
+ * @param context - The Expo config context, providing the base `config` to extend.
+ * @returns The complete Expo configuration object.
+ */
 export default ({ config }: ConfigContext): ExpoConfig => ({
     ...config,
     name: 'volunteam',

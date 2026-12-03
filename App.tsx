@@ -12,6 +12,14 @@ import {
 import AppStack from './src/routes/AppStack';
 import { StatusBar } from 'expo-status-bar';
 
+/**
+ * Root component of the Volunteam app.
+ *
+ * Loads the Nunito font family used across the app and, once the fonts are ready,
+ * renders the status bar and the navigation stack wrapped by the action sheet provider.
+ *
+ * @returns `null` while the fonts are loading, otherwise the app's component tree.
+ */
 export default function App() {
     const [fontsLoaded] = useFonts({
         Nunito_400Regular,

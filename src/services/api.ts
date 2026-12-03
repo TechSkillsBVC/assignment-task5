@@ -14,6 +14,14 @@ const api = axios.create({
     baseURL: 'http://0.0.0.0:3333',
 });
 
+/**
+ * Authenticates a user against the API.
+ *
+ * @param email - The user's email address.
+ * @param password - The user's password.
+ * @returns A promise resolving to the API response, whose data contains the
+ * `accessToken` and the authenticated `user`.
+ */
 export const authenticateUser = (email: string, password: string): Promise<AxiosResponse> => {
     return api.post(`/login`, { email, password });
 };

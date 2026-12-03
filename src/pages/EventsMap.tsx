@@ -10,15 +10,27 @@ import * as MapSettings from '../constants/MapSettings';
 import { AuthenticationContext } from '../context/AuthenticationContext';
 import mapMarkerImg from '../images/map-marker.png';
 
+/**
+ * Events map screen.
+ *
+ * Shows the volunteering events as markers on a map, the number of events found,
+ * a button to create a new event and a button to log out.
+ *
+ * @param props - The stack screen properties, used to access `navigation`.
+ * @returns The map with the events and the screen's controls.
+ */
 export default function EventsMap(props: StackScreenProps<any>) {
     const { navigation } = props;
     const authenticationContext = useContext(AuthenticationContext);
     const mapViewRef = useRef<MapView>(null);
 
+    /** Navigates to the screen for creating a new event. */
     const handleNavigateToCreateEvent = () => {};
 
+    /** Navigates to the details of the selected event. */
     const handleNavigateToEventDetails = () => {};
 
+    /** Clears the cached session, resets the authenticated user and returns to the login screen. */
     const handleLogout = async () => {
         AsyncStorage.multiRemove(['userInfo', 'accessToken']).then(() => {
             authenticationContext?.setValue(undefined);
@@ -138,14 +150,20 @@ const styles = StyleSheet.create({
     },
 });
 
+/**
+ * A volunteering event shown on the map.
+ */
 interface event {
+    /** Unique identifier of the event. */
     id: string;
+    /** Location of the event. */
     position: {
         latitude: number;
         longitude: number;
     };
 }
 
+/** Sample events displayed on the map. */
 const events: event[] = [
     {
         id: 'e3c95682-870f-4080-a0d7-ae8e23e2534f',

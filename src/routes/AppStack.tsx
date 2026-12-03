@@ -10,6 +10,16 @@ import EventsMap from '../pages/EventsMap';
 import { AuthenticationContext, AuthenticationContextObject } from '../context/AuthenticationContext';
 import { User } from '../types/User';
 
+/**
+ * Navigation stack of the app.
+ *
+ * Holds the authenticated user in state, provides it to all screens through the
+ * {@link AuthenticationContext}, and registers the app's screens:
+ * - `Login`: the authentication screen (initial route).
+ * - `EventsMap`: the map showing the volunteering events.
+ *
+ * @returns The navigation container with the app's screens.
+ */
 export default function Routes() {
     const [authenticatedUser, setAuthenticatedUser] = useState<User>();
 

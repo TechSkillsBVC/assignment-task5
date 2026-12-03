@@ -15,6 +15,16 @@ import { getFromCache, setInCache } from '../services/caching';
 import { User } from '../types/User';
 import { isTokenExpired, sanitizeEmail, validateEmail } from '../utils';
 
+/**
+ * Login screen.
+ *
+ * Lets a user authenticate with their email and password. On success, the user and
+ * the access token are cached and the user is taken to the events map. If a cached,
+ * unexpired access token is found, the user is taken to the events map directly.
+ *
+ * @param props - The stack screen properties, used to access `navigation`.
+ * @returns The login form.
+ */
 export default function Login({ navigation }: StackScreenProps<any>) {
     const authenticationContext = useContext(AuthenticationContext);
     const [email, setEmail] = useState('');
@@ -27,6 +37,7 @@ export default function Login({ navigation }: StackScreenProps<any>) {
     const [isAuthenticating, setIsAuthenticating] = useState<boolean>(false);
     const isFocused = useIsFocused();
 
+    // Restores the cached session and shows an alert when authentication fails.
     useEffect(() => {
         getFromCache('userInfo').then(
             (cachedUserInfo) => authenticationContext?.setValue(cachedUserInfo as User),
@@ -40,10 +51,15 @@ export default function Login({ navigation }: StackScreenProps<any>) {
             Alert.alert('Authentication Error', authError, [{ text: 'Ok', onPress: () => setAuthError(undefined) }]);
     }, [authError]);
 
+    // Skips the login form when the cached session is still valid.
     useEffect(() => {
         if (accessTokenIsValid && authenticationContext?.value) navigation.navigate('EventsMap');
     }, [accessTokenIsValid]);
 
+    /**
+     * Validates the form and authenticates the user. On success, caches the session
+     * and navigates to the events map; on failure, shows the error.
+     */
     const handleAuthentication = () => {
         if (formIsValid()) {
             setIsAuthenticating(true);
@@ -67,18 +83,33 @@ export default function Login({ navigation }: StackScreenProps<any>) {
         }
     };
 
+    /**
+     * Validates the email and password fields, flagging the invalid ones.
+     *
+     * @returns `true` if both fields are valid, otherwise `false`.
+     */
     const formIsValid = () => {
         const emailIsValid = !isEmailInvalid();
         const passwordIsValid = !isPasswordInvalid();
         return emailIsValid && passwordIsValid;
     };
 
+    /**
+     * Checks that the password has at least 6 characters, and flags the field if it does not.
+     *
+     * @returns `true` if the password is invalid, otherwise `false`.
+     */
     const isPasswordInvalid = (): boolean => {
         const invalidCheck = password.length < 6;
         setPasswordIsInvalid(invalidCheck);
         return invalidCheck ? true : false;
     };
 
+    /**
+     * Checks that the email is a valid address, and flags the field if it is not.
+     *
+     * @returns `true` if the email is invalid, otherwise `false`.
+     */
     const isEmailInvalid = (): boolean => {
         const invalidCheck = !validateEmail(email);
         setEmailIsInvalid(invalidCheck);

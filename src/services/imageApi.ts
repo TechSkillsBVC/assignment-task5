@@ -20,6 +20,12 @@ const imageApi = axios.create({
     params: { key: getEnvironentVariable('IMGBB_API_KEY') },
 });
 
+/**
+ * Uploads an image to ImgBB.
+ *
+ * @param imageBase64 - The image to upload, encoded as a Base64 string.
+ * @returns A promise resolving to the ImgBB response, whose data contains the uploaded image's URL.
+ */
 export const uploadImage = (imageBase64: string): Promise<AxiosResponse> => {
     const data = new FormData();
     data.append('image', imageBase64);
