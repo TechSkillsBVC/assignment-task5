@@ -3,6 +3,7 @@ import jwtDecode, { JwtPayload } from 'jwt-decode';
 import { Platform } from 'react-native';
 import { LatLng } from 'react-native-maps';
 
+// Converts a byte count into a readable value such as "1.5 MB".
 export const formatBytes = (bytes: number, decimals = 2): string => {
     if (!+bytes) return '0 Bytes';
 
@@ -15,6 +16,7 @@ export const formatBytes = (bytes: number, decimals = 2): string => {
     return `${parseFloat((bytes / Math.pow(k, i)).toFixed(dm))} ${sizes[i]}`;
 };
 
+// Formats a date using a 12-hour clock with an am/pm suffix.
 export const formatAMPM = (date: Date): string => {
     const dateObj = new Date(date);
     const hours = dateObj.getHours();
@@ -26,21 +28,25 @@ export const formatAMPM = (date: Date): string => {
     return strTime;
 };
 
+// Returns a new date shifted by the requested number of hours.
 export const addHours = (dateTime: Date, hoursToAdd: number) => {
     const milisecondsToAdd = hoursToAdd * 60 * 60 * 1000;
     const newDate = new Date(dateTime);
     return new Date(newDate.setTime(newDate.getTime() + milisecondsToAdd));
 };
 
+// Keeps the existing calendar date but replaces its time with a new one.
 export const updateDateWithNewTime = (existingDate: Date, newTime: Date): Date => {
     const newDate = new Date(new Date(existingDate).setHours(newTime.getHours(), newTime.getMinutes(), 0, 0));
     return newDate;
 };
 
+// Normalizes user-entered emails before validation or authentication.
 export const sanitizeEmail = (email: string): string => {
     return email.trim().toLowerCase();
 };
 
+// Checks that an email has the basic local-name, domain, and suffix format.
 export const validateEmail = (email: string): boolean => {
     if (!email) return false;
     const regex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{3})+$/;
@@ -49,6 +55,7 @@ export const validateEmail = (email: string): boolean => {
     return !!result?.[0];
 };
 
+// Converts one date field on every API item from JSON text into a Date object.
 export const parseDateFieldFromJSONResponse = (array: [], fieldName: string): any[] => {
     return array.map((x: any) => {
         x[fieldName] = new Date(x[fieldName]);
@@ -56,10 +63,12 @@ export const parseDateFieldFromJSONResponse = (array: [], fieldName: string): an
     });
 };
 
+// Converts text from an input field into a number.
 export const castToNumber = (text: string) => {
     return Number(text);
 };
 
+// Reads a value from Expo's extra configuration and logs a warning if it is missing.
 export const getEnvironentVariable = (variableName: string) => {
     try {
         const value = Constants.expoConfig?.extra?.[variableName];
@@ -73,6 +82,7 @@ export const getEnvironentVariable = (variableName: string) => {
     }
 };
 
+// Builds the correct map deep link for the current mobile platform.
 export const getMapsUrl = (coordinates: LatLng): string => {
     const { latitude, longitude } = coordinates;
     const latLng = `${latitude},${longitude}`;
@@ -80,6 +90,7 @@ export const getMapsUrl = (coordinates: LatLng): string => {
     return Platform.OS === 'ios' ? `maps:0,0?q=${label}@${latLng}` : `geo:0,0?q=${latLng}(${label})`;
 };
 
+// Reads the JWT expiry time and compares it with the current device time.
 export const isTokenExpired = (token: string) => {
     const decodedToken = jwtDecode(token) as JwtPayload;
     const currentDate = Date.now();

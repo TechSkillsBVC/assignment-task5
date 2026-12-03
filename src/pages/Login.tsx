@@ -27,6 +27,8 @@ export default function Login({ navigation }: StackScreenProps<any>) {
     const [isAuthenticating, setIsAuthenticating] = useState<boolean>(false);
     const isFocused = useIsFocused();
 
+    // Restore any saved session when the login screen loads. The user is only
+    // sent to the map after both the cached profile and a valid token are ready.
     useEffect(() => {
         getFromCache('userInfo').then(
             (cachedUserInfo) => authenticationContext?.setValue(cachedUserInfo as User),
@@ -44,6 +46,8 @@ export default function Login({ navigation }: StackScreenProps<any>) {
         if (accessTokenIsValid && authenticationContext?.value) navigation.navigate('EventsMap');
     }, [accessTokenIsValid]);
 
+    // Validate locally before calling the API. Successful login details are
+    // cached so the user does not need to sign in again on every app launch.
     const handleAuthentication = () => {
         if (formIsValid()) {
             setIsAuthenticating(true);

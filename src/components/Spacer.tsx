@@ -6,6 +6,7 @@ interface SpacerProps {
     horizontal?: boolean;
 }
 
+// Adds consistent empty space without repeating margin styles in each screen.
 export default function Spacer({ size = 8, horizontal = false }: SpacerProps) {
     return (
         <View
