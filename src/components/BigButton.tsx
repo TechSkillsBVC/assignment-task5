@@ -12,6 +12,8 @@ interface BigButtonProps {
     onPress: () => void;
 }
 
+// Shared action button used across the app. It can show a Feather icon and
+// uses the disabled flag to dim the button when an action is unavailable.
 export default function BigButton(props: BigButtonProps) {
     const styles = styling(props);
     const { featherIconName, label, style, onPress } = props;

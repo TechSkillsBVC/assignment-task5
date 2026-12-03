@@ -14,6 +14,8 @@ const api = axios.create({
     baseURL: 'http://0.0.0.0:3333',
 });
 
+// Sends the login credentials to json-server-auth. A successful response
+// includes the user record and an access token.
 export const authenticateUser = (email: string, password: string): Promise<AxiosResponse> => {
     return api.post(`/login`, { email, password });
 };

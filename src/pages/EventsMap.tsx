@@ -15,10 +15,13 @@ export default function EventsMap(props: StackScreenProps<any>) {
     const authenticationContext = useContext(AuthenticationContext);
     const mapViewRef = useRef<MapView>(null);
 
+    // These callbacks are ready for the create-event and event-details screens
+    // once those routes are added to the app.
     const handleNavigateToCreateEvent = () => {};
 
     const handleNavigateToEventDetails = () => {};
 
+    // Remove both saved session values before returning to the login screen.
     const handleLogout = async () => {
         AsyncStorage.multiRemove(['userInfo', 'accessToken']).then(() => {
             authenticationContext?.setValue(undefined);
@@ -146,6 +149,7 @@ interface event {
     };
 }
 
+// Starter event coordinates used to place the map markers.
 const events: event[] = [
     {
         id: 'e3c95682-870f-4080-a0d7-ae8e23e2534f',
