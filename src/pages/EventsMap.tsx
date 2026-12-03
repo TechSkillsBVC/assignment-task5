@@ -10,15 +10,23 @@ import * as MapSettings from '../constants/MapSettings';
 import { AuthenticationContext } from '../context/AuthenticationContext';
 import mapMarkerImg from '../images/map-marker.png';
 
+/**
+ * Map screen, shown after logging in.
+ */
 export default function EventsMap(props: StackScreenProps<any>) {
     const { navigation } = props;
     const authenticationContext = useContext(AuthenticationContext);
     const mapViewRef = useRef<MapView>(null);
 
+    /** To be called when + button is pressed*/
     const handleNavigateToCreateEvent = () => {};
 
+    /** To be called when event is tapped on. */
     const handleNavigateToEventDetails = () => {};
 
+    /**
+     * Logs the user out
+     */
     const handleLogout = async () => {
         AsyncStorage.multiRemove(['userInfo', 'accessToken']).then(() => {
             authenticationContext?.setValue(undefined);
@@ -138,14 +146,22 @@ const styles = StyleSheet.create({
     },
 });
 
+/**
+ * Event data shape.
+ */
 interface event {
+    /** Unique event id. */
     id: string;
+    /** Where the event takes place. */
     position: {
         latitude: number;
         longitude: number;
     };
 }
 
+/**
+ * Hard coded events to be replaced with an API call to the DB.
+ */
 const events: event[] = [
     {
         id: 'e3c95682-870f-4080-a0d7-ae8e23e2534f',

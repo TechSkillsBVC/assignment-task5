@@ -12,6 +12,9 @@ import {
 import AppStack from './src/routes/AppStack';
 import { StatusBar } from 'expo-status-bar';
 
+/**
+ * Root component of the Volunteam app.
+ */
 export default function App() {
     const [fontsLoaded] = useFonts({
         Nunito_400Regular,
